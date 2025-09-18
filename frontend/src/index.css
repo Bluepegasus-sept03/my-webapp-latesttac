@@ -1,0 +1,10 @@
+/*
+  This file is for minimal, global resets only.
+  All application-specific styling is handled in App.css.
+*/
+body {
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

@@ -1,0 +1,146 @@
+.project-page.panel-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2.5rem 0;
+}
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 3.5rem;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.back-btn {
+  align-self: flex-start;
+  margin-left: 1.5rem;
+  margin-bottom: 0.5rem;
+  background: var(--primary-accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.back-btn:hover {
+  background: var(--primary-accent-hover);
+}
+.project-list-section {
+  flex: 1;
+  background: var(--card-sidebar-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 2.5rem 3.5rem;
+  border: 1px solid var(--border-color);
+  min-height: 600px;
+}
+.project-list-section h2 {
+  margin-top: 0;
+  color: var(--text-headings);
+}
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0 0;
+}
+.project-list-item {
+  margin-bottom: 1.25rem;
+}
+.project-link {
+  background: none;
+  border: none;
+  text-align: left;
+  width: 100%;
+  padding: 1.5rem 1.25rem;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  font-size: 1.18rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.22s, color 0.22s, box-shadow 0.22s, transform 0.18s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  outline: none;
+  border: 2px solid transparent;
+}
+.project-link:hover, .project-link:focus {
+  background: #fff;
+  color: var(--primary-accent);
+  border: 2px solid var(--primary-accent);
+  box-shadow: 0 8px 24px 0 rgba(25, 118, 210, 0.10), var(--card-shadow);
+  transform: translateY(-2px) scale(1.02);
+  z-index: 2;
+}
+.project-link:active {
+  background: var(--primary-accent-hover);
+  color: #fff;
+}
+.project-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.project-meta {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+.empty-list {
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-top: 2rem;
+}
+.project-form-section {
+  flex: 1;
+  background: var(--card-sidebar-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 2rem 2.5rem;
+  border: 1px solid var(--border-color);
+  max-width: 420px;
+}
+.project-form-section h3 {
+  margin-top: 0;
+  color: var(--text-headings);
+}
+.project-form .input-group {
+  margin-bottom: 1.25rem;
+}
+.project-form label {
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+  display: block;
+}
+.project-form input, .project-form select {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  font-size: 1rem;
+  background: var(--background);
+  color: var(--text-primary);
+}
+.create-btn {
+  background: var(--primary-accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.create-btn:hover {
+  background: var(--primary-accent-hover);
+}
+.form-error {
+  color: #c62828;
+  margin-bottom: 1rem;
+  font-size: 0.98rem;
+}

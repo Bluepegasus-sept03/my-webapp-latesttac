@@ -1,0 +1,494 @@
+/* Smaller tab style for Civil subtopics */
+.nav-tab-small {
+  font-size: 0.98rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 7px 7px 0 0;
+  background: var(--background);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  font-weight: 500;
+  margin-right: 0.5rem;
+  transition: background 0.18s, color 0.18s, border 0.18s;
+}
+.nav-tab-small.active {
+  background: linear-gradient(90deg, #e3f2fd 0%, #f8fbff 100%);
+  color: var(--primary-accent);
+  border-bottom: 2px solid var(--primary-accent);
+}
+.nav-tab-small:hover:not(.active), .nav-tab-small:focus-visible:not(.active) {
+  background: #f0f7ff;
+  color: var(--primary-accent);
+  border-color: var(--primary-accent);
+}
+
+/* Standard left/right margins for project detail page */
+.page-margins {
+  margin-left: 2.5rem;
+  margin-right: 2.5rem;
+}
+:root {
+  --background: #fbfdff;              /* Light gray background */
+  --card-sidebar-bg: #ffffff;         /* White cards/sidebar */
+  --primary-accent: #1976d2;          /* Hydro blue */
+  --primary-accent-hover: #1565c0;    /* Darker hover blue */
+  --border-color: #188ac7;            /* Light border */
+  --text-primary: #212121;            /* Dark gray for body text */
+  --text-headings: #0d47a1;           /* Strong blue for headings */
+  --text-secondary: #546e7a;          /* Muted gray for secondary text */
+  --font-family: 'Inter', sans-serif;
+  --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08),
+                 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --card-radius: 0.75rem;             /* Slightly rounder */
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+.app-container { display: flex; flex-direction: column; height: 100vh; }
+.main-layout { display: flex; flex-grow: 1; height: calc(100vh - 80px); }
+.main-content-wrapper { flex-grow: 1; display: flex; flex-direction: column; height: 100%; }
+.content-area { padding: 2.5rem; flex-grow: 1; overflow-y: auto; }
+/* --- HEADER STYLES --- */
+.global-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+  background-color: var(--card-sidebar-bg);
+  border-bottom: 1px solid var(--border-color);
+  height: 80px;
+  flex-shrink: 0;
+}
+.projects-btn {
+  position: absolute;
+  top: 18px;
+  right: 32px;
+  background: var(--primary-accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  z-index: 2;
+}
+.projects-btn:hover {
+  background: var(--primary-accent-hover);
+}
+.global-header .logo-img { height: 50px; margin-bottom: 0.35rem; }
+.global-header .company-name { font-size: 1.25rem; font-weight: 700; color: var(--text-headings); margin: 0; }
+.sidebar {
+  width: 300px; background-color: var(--card-sidebar-bg); border-right: 1px solid var(--border-color);
+  display: flex; flex-direction: column; flex-shrink: 0; padding: 1.5rem 1rem;
+}
+.sidebar-nav-title {
+  font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;
+  letter-spacing: 0.05em; padding: 0 0.5rem; margin-bottom: 0.5rem;
+}
+.sidebar ul { list-style: none; padding: 0; margin: 0; }
+.nav-link {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; margin-bottom: 0.25rem;
+  border-radius: var(--card-radius); text-decoration: none; color: var(--text-secondary);
+  font-weight: 500; transition: background-color 0.2s, color 0.2s; position: relative;
+}
+.nav-link:hover { background-color: rgba(187, 79, 79, 0.05); color: var(--text-primary); }
+.nav-link.active { background-color: var(--primary-accent); color: white; font-weight: 600; }
+.nav-icon { width: 20px; height: 20px; }
+.home-page h2 { font-size: 2.25rem; color: var(--text-headings); margin-top: 0; margin-bottom: 0.5rem; }
+.home-page .subtitle { font-size: 1.1rem; color: var(--text-secondary); max-width: 65ch; line-height: 1.6; margin-bottom: 3rem; }
+.module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.module-card-link {
+  display: block; background-color: var(--card-sidebar-bg); border: 1px solid var(--border-color);
+  border-radius: var(--card-radius); padding: 1.5rem; text-decoration: none;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
+  box-shadow: var(--card-shadow);
+}
+.module-card-link:hover {
+  transform: translateY(-5px); border-color: var(--primary-accent);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+.module-card-link h3 { margin-top: 0; color: var(--text-headings); font-size: 1.25rem; }
+.module-card-link p { color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem; }
+.form-module-card {
+  max-width: 700px; background-color: var(--card-sidebar-bg); padding: 2.5rem;
+  border-radius: var(--card-radius); border: 1px solid var(--border-color); box-shadow: var(--card-shadow);
+}
+.form-module-card h3 {
+  margin-top: 0; font-size: 1.75rem; color: var(--text-headings); border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem; margin-bottom: 2rem;
+}
+.input-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+.input-group label { font-weight: 500; color: var(--text-secondary); }
+input, select, .form-module-card button {
+  padding: 0.8rem 1rem; font-size: 1rem; border-radius: 6px; border: 1px solid var(--border-color);
+  background-color: var(--background); color: var(--text-primary); font-family: var(--font-family);
+}
+.form-module-card button {
+  background-color: var(--primary-accent); color: white; font-weight: 600; cursor: pointer;
+  margin-top: 1rem; transition: background-color 0.2s;
+}
+.form-module-card button:hover { background-color: var(--primary-accent-hover); }
+.result {
+  margin-top: 2rem; padding: 1.5rem; border-radius: 6px;
+  background-color: #8aa8cd20; border: 1px solid var(--primary-accent);
+}
+.result span { font-weight: bold; color: var(--text-primary); font-family: monospace; font-size: 1.1rem; }
+.result h4 { color: var(--text-headings); margin-top: 0; }
+.result ul { list-style: none; padding: 0; margin-top: 1rem; }
+.result li { margin-bottom: 0.75rem; color: var(--text-secondary); }
+.auth-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--background);
+}
+.auth-switch {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.auth-switch a {
+  color: var(--primary-accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+.success {
+  text-align: center;
+  color: var(--success-text);
+  margin-top: 1rem;
+  font-weight: 500;
+}
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+.logout-button {
+  width: 100%;
+  padding: 0.85rem;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: var(--card-radius);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.logout-button:hover {
+  background-color: #f8514920; /* Transparent red */
+  border-color: #f85149;
+  color: #f85149;
+}
+/* Add these styles to the end of your App.css file */
+
+.auth-logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.auth-logo-img {
+  height: 40px; /* You can adjust this value to make the logo bigger or smaller */
+}
+
+/* Optional: Center the title text */
+.form-module-card h3 {
+  text-align: center;
+}
+/* Add these new styles to the end of frontend/src/App.css */
+
+.input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Two columns */
+  gap: 1.5rem; /* Space between grid items */
+  margin-bottom: 1rem;
+}
+
+.result-table-container {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.result-table-container h4 {
+  margin-top: 0;
+}
+
+.result-table-container p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-family: monospace;
+  margin-top: -0.5rem;
+  margin-bottom: 1rem;
+}
+
+.result table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.result th, .result td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.result th {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.result td {
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+.result tbody tr:last-child td {
+  border-bottom: none;
+}
+/* Add these styles to the end of your App.css file */
+
+.file-upload-ui {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--background);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.file-upload-text { color: var(--text-secondary); }
+.file-upload-button {
+  padding: 0.5rem 1rem;
+  background-color: var(--card-sidebar-bg);
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.reason-text {
+  font-style: italic;
+  color: var(--text-secondary);
+  border-left: 3px solid var(--border-color);
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+}
+.reason-text strong { color: var(--text-primary); }
+
+.form-module-card button:disabled {
+  background-color: var(--border-color);
+  cursor: not-allowed;
+}
+
+.radio-group {
+  display: flex;
+  gap: 1.5rem;
+  background-color: var(--background);
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+}
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+}
+
+.results-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.result-card {
+  background-color: var(--background);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 1.5rem;
+}
+.result-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.result-card-header h5 { margin: 0; font-size: 1.2rem; color: var(--text-headings); }
+.overall-score { text-align: right; }
+.overall-score span { font-size: 0.9rem; font-weight: bold; color: var(--text-primary); }
+.star-rating { color: #facc15; font-size: 1.2rem; }
+.star-empty { color: var(--border-color); }
+.result-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+.detail-item label { font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); display: block; margin-bottom: 0.25rem; }
+.detail-item span { font-weight: bold; font-family: monospace; }
+.score-bar-container { height: 6px; background-color: var(--border-color); border-radius: 3px; margin-top: 0.5rem; overflow: hidden; }
+.score-bar { height: 100%; background-color: var(--primary-accent); border-radius: 3px; }
+.river-name { color: var(--text-secondary); font-weight: 500; font-size: 1rem; }
+/* Add these new styles to the end of your App.css file */
+
+/* --- File Upload Validation Styles --- */
+.file-upload-ui {
+  transition: border-color 0.3s ease-in-out;
+}
+.file-upload-ui.valid {
+  border-color: #3fb950; /* Green */
+}
+.file-upload-ui.invalid {
+  border-color: #f85149; /* Red */
+}
+.file-upload-ui.invalid .file-upload-text {
+  color: #f85149;
+}
+
+/* --- Loader Animation Styles --- */
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--border-color);
+  border-top-color: var(--primary-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1.5rem;
+}
+.loader-message {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Result Card Animation Styles --- */
+.result-card {
+  opacity: 0; /* Start hidden */
+  transform: translateY(20px); /* Start slightly lower */
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Add to the end of frontend/src/App.css */
+.results-chart-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 1%;
+  height: 150px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.chart-bar-wrapper {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+}
+.chart-bar {
+  background-color: var(--primary-accent);
+  border-radius: 4px 4px 0 0;
+  width: 80%;
+  margin: 0 auto;
+  transition: height 0.5s ease-out;
+  animation: growUp 0.5s ease-out forwards;
+}
+.chart-label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-top: 0.5rem;
+  color: var(--text-secondary);
+}
+@keyframes growUp {
+  from { height: 0%; }
+}
+/* Add to the end of frontend/src/App.css */
+.map-container {
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  margin-bottom: 2rem;
+}
+.debug-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.5rem 1.5rem;
+  font-size: 0.9rem;
+  font-family: monospace;
+}
+.debug-grid strong {
+  color: var(--text-secondary);
+}
+.result .result-card {
+  margin-bottom: 1.5rem;
+}
+.result h5 {
+    font-size: 1.25rem;
+    color: var(--text-headings);
+    margin-bottom: 1rem;
+}
+/* Add these new styles to the end of your App.css file */
+
+.main-nav-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 2.5rem;
+}
+
+.nav-tab {
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  margin-bottom: -2px; /* Aligns the border with the container's bottom border */
+}
+
+.nav-tab:hover {
+  color: var(--text-primary);
+}
+
+.nav-tab.active {
+  color: var(--primary-accent);
+  border-bottom-color: var(--primary-accent);
+}
+
+.category-subheader {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-headings);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}

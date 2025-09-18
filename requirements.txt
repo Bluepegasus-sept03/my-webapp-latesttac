@@ -1,0 +1,19 @@
+fastapi
+uvicorn[standard]
+fastapi[all]
+passlib[bcrypt]
+python-jose[cryptography]
+sqlalchemy
+rasterio
+# In backend/requirements.txt
+# ... (keep all existing libraries)
+python-multipart
+fastkml
+geopandas
+
+fastapi
+uvicorn[standard]
+fastapi[all]
+passlib[bcrypt]
+python-jose[cryptography]
+sqlalchemy
